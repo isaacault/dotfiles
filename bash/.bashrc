@@ -24,6 +24,11 @@ _path_append() { _path_strip "$1"; PATH="${PATH:+$PATH:}$1"; }
 [ -d "$HOME/.local/bin" ] && _path_prepend "$HOME/.local/bin"
 [ -d "$HOME/bin" ] && _path_prepend "$HOME/bin"
 
+# Linux reached over SSH: clip-bridge's xclip stand-in goes first, so Claude
+# Code's image paste (Ctrl+V) reads the Mac's clipboard through the forwarded
+# socket. Every other xclip call is passed to the real one.
+[[ $OSTYPE == linux* ]] && [ -d "$HOME/.local/share/clip-bridge/bin" ] && _path_prepend "$HOME/.local/share/clip-bridge/bin"
+
 # macOS: silence Apple's "default shell is now zsh" notice, and set up Homebrew
 # without forking `brew shellenv`: it spawns subprocesses, and each launch is
 # intercepted by endpoint security, which made new terminals slow. Mirrors its

@@ -28,4 +28,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck install.sh scripts/*.sh test/*.sh
+      - run: shellcheck install.sh scripts/*.sh test/*.sh clip-bridge/.local/share/clip-bridge/serve clip-bridge/.local/share/clip-bridge/bin/xclip

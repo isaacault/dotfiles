@@ -11,4 +11,6 @@ sketchybar/.config/sketchybar/pomodoro/pomodoro-panel
 sketchybar/.config/sketchybar/wifi-ssid/wifi-ssid.app/
 # Machine-local state and overrides
 *.local
+# ...but not a package's .local/ directory, which mirrors ~/.local
+!/clip-bridge/.local/
 *.work

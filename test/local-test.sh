@@ -55,6 +55,8 @@ HOME="$H2" "$SRC/install.sh"
 [ ! -e "$H2/.config/alacritty" ]              || fail "alacritty linked without --gui"
 [ ! -e "$H2/.config/aerospace" ]              || fail "aerospace linked without --gui"
 [ ! -e "$H2/.config/sketchybar" ]             || fail "sketchybar linked without --gui"
+[ -x "$H2/.local/share/clip-bridge/bin/xclip" ] || fail "clip-bridge xclip stand-in missing"
+[ -x "$H2/.local/share/clip-bridge/serve" ]   || fail "clip-bridge server missing"
 rm -rf "$H2"
 echo "case 2 (core only) OK"
 
@@ -86,5 +88,9 @@ for f in Brewfile Brewfile.gui Brewfile.devtools Brewfile.extras; do
   fi
 done
 echo "case 4 (package manifests) OK"
+
+# --- case 5: clip-bridge, with a stub clipboard ---
+"$SRC/test/clip-bridge-test.sh" >/dev/null || fail "clip-bridge test failed"
+echo "case 5 (clip-bridge) OK"
 
 echo "LOCAL SMOKE TEST OK"

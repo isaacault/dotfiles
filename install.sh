@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Link this repo's packages into $HOME with GNU Stow.
 #
-#   ./install.sh            core packages (shell, git, nvim, tmux, starship, claude)
+#   ./install.sh            core packages (shell, git, nvim, tmux, starship, claude, clip-bridge)
 #   ./install.sh --gui      also the GUI packages for this OS
 #                           (Linux: sway, swaync, waybar; macOS: aerospace, sketchybar)
 #   ./install.sh -n         dry run: show what stow would do, change nothing
@@ -27,7 +27,7 @@ done
 
 command -v stow >/dev/null 2>&1 || { echo "stow not found (brew/apt/dnf install stow)" >&2; exit 1; }
 
-pkgs=(bash git nvim tmux starship claude)
+pkgs=(bash git nvim tmux starship claude clip-bridge)
 if [ "$gui" -eq 1 ]; then
   pkgs+=(alacritty)
   [ "$(uname)" = "Linux" ] && pkgs+=(sway swaync waybar)

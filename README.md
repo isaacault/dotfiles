@@ -16,6 +16,7 @@ nvim/.config/nvim/
 tmux/.config/tmux/
 starship/.config/starship.toml
 claude/.claude/keybindings.json
+clip-bridge/                             Mac clipboard images over SSH (below)
 alacritty/                               GUI package (both OSes)
 sway/, swaync/, waybar/                  GUI packages (Linux)
 aerospace/, sketchybar/                  GUI packages (macOS)
@@ -131,6 +132,35 @@ git -C ~/dotfiles pull && ~/dotfiles/install.sh
 
 Already pulled? `find ~ ~/.config/zsh -maxdepth 1 -xtype l` lists the
 dangling links left behind.
+
+## Clipboard images over SSH (clip-bridge)
+
+Pasting an image into Claude Code (Ctrl+V) on a remote Linux host reads the
+remote clipboard, which a headless host does not have. clip-bridge carries the
+Mac's clipboard image to it instead; text is never served.
+
+- **Mac**: `scripts/clip-bridge-setup.sh` installs a launchd agent listening on
+  `~/.local/state/clip-bridge/clip.sock`. launchd runs
+  `~/.local/share/clip-bridge/serve` for each request, so nothing runs in
+  between.
+- **SSH**: forward the socket to each host in `~/.ssh/config` (machine-local,
+  never in this repo), with the remote side under the remote home:
+
+  ```
+  Host <host>
+    RemoteForward <remote-home>/.local/state/clip-bridge.sock <mac-home>/.local/state/clip-bridge/clip.sock
+  ```
+
+  The remote sshd keeps a stale socket after a dropped connection and then
+  refuses the next forward unless `/etc/ssh/sshd_config` has
+  `StreamLocalBindUnlink yes` (as for GPG agent forwarding).
+- **Remote**: the core install links an `xclip` stand-in that `.bashrc` puts
+  first on PATH on Linux. It answers Claude Code's two image reads from the
+  socket and passes every other call to the real `xclip`.
+
+While connected, anything running as you on the remote host, and root, can
+read the Mac's clipboard image through the socket. `test/clip-bridge-test.sh`
+checks the whole chain against a stub clipboard.
 
 ## Secrets policy
 

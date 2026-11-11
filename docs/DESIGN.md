@@ -94,6 +94,18 @@ separate private repo. Config only, never state/credentials (`~/.claude.json`,
 sessions, history, etc. stay out), and never the work-internal,
 externally-managed `skills/`.
 
+## Clipboard images over SSH
+
+Claude Code on a headless Linux host reads a pasted image by running `xclip`,
+so clip-bridge answers there with a stand-in rather than changing how the
+terminal pastes: SSH and tmux carry only text, and OSC 52 is text-only. The
+Mac side is a launchd socket that starts a script per request instead of a
+daemon, and serves images only, never text, so the socket never exposes a
+copied password. The socket is forwarded per host from the machine-local SSH
+config, keeping work hostnames out of this repo. A Unix socket under the
+remote home rather than a localhost TCP port keeps other users on a shared
+host out.
+
 ## macOS GUI
 
 `aerospace` and `sketchybar` are macOS-only packages, linked by `--gui`.

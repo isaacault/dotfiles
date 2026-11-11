@@ -1,0 +1,100 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# clip-bridge xclip stand-in (Linux, reached over SSH). Claude Code reads a
+# pasted image (Ctrl+V) on a host with no display by running
+#   xclip -selection clipboard -t TARGETS -o
+#   xclip -selection clipboard -t image/png -o
+# This answers those two from the Mac's clipboard, through the clip-bridge
+# socket SSH forwards here (RemoteForward), when it is live and holds an image.
+# Every other call, and those two when the bridge has nothing, goes to the real
+# xclip, so copying and text paste behave exactly as before.
+# Socket: $CLIP_BRIDGE_SOCK, default ~/.local/state/clip-bridge.sock.
+
+sock=${CLIP_BRIDGE_SOCK:-$HOME/.local/state/clip-bridge.sock}
+self_dir=$(cd "$(dirname "$0")" && pwd -P)
+
+# The next xclip on PATH that is not this one.
+real_xclip() {
+  old_ifs=$IFS
+  IFS=:
+  for d in $PATH; do
+    [ -n "$d" ] || continue
+    [ "$(cd "$d" 2>/dev/null && pwd -P)" = "$self_dir" ] && continue
+    if [ -x "$d/xclip" ]; then
+      IFS=$old_ifs
+      exec "$d/xclip" "$@"
+    fi
+  done
+  IFS=$old_ifs
+  echo "xclip: not installed, and the clip-bridge had no image to answer with" >&2
+  exit 127
+}
+
+# ask <request>: the bridge's answer on stdout. Fails when no bridge is
+# forwarded here; an empty answer means it has nothing (or the Mac side is off).
+ask() {
+  [ -S "$sock" ] || return 1
+  if command -v python3 >/dev/null 2>&1; then
+    python3 - "$sock" "$1" <<'PY'
+import socket, sys
+s = socket.socket(socket.AF_UNIX)
+s.settimeout(10)
+try:
+    s.connect(sys.argv[1])
+    s.sendall(sys.argv[2].encode() + b"\n")
+    s.shutdown(socket.SHUT_WR)
+    out = sys.stdout.buffer
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        out.write(chunk)
+except OSError:
+    sys.exit(1)
+PY
+  elif command -v socat >/dev/null 2>&1; then
+    printf '%s\n' "$1" | socat -t 10 - "UNIX-CONNECT:$sock"
+  else
+    return 1
+  fi
+}
+
+# Only the exact reads Claude Code makes are answered here.
+sel=primary target= out=0 expect= other=0
+for a in "$@"; do
+  if [ -n "$expect" ]; then
+    case $expect in sel) sel=$a ;; target) target=$a ;; esac
+    expect=
+    continue
+  fi
+  case $a in
+    -se|-sel|-selection) expect=sel ;;
+    -t|-target) expect=target ;;
+    -o|-out) out=1 ;;
+    *) other=1 ;;
+  esac
+done
+
+case $sel in c*) clipboard=1 ;; *) clipboard=0 ;; esac
+if [ "$out" = 1 ] && [ "$clipboard" = 1 ] && [ "$other" = 0 ] && [ -z "$expect" ]; then
+  case $target in
+    TARGETS)
+      types=$(ask targets 2>/dev/null) || types=
+      if [ -n "$types" ]; then
+        printf '%s\n' "$types"
+        exit 0
+      fi
+      ;;
+    image/png)
+      tmp=$(mktemp) || real_xclip "$@"
+      if ask png >"$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+        cat "$tmp"
+        rm -f "$tmp"
+        exit 0
+      fi
+      rm -f "$tmp"
+      ;;
+  esac
+fi
+
+real_xclip "$@"

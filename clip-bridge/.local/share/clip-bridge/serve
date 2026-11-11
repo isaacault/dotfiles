@@ -1,0 +1,37 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# clip-bridge server (macOS). launchd starts it once per connection on
+# ~/.local/state/clip-bridge/clip.sock (see scripts/clip-bridge-setup.sh), with
+# the connection as stdin and stdout. It reads one request line and answers
+# from the clipboard, images only, never text:
+#   targets   "image/png" when the clipboard holds an image, else nothing
+#   png       the clipboard image as PNG bytes, else nothing
+# SSH carries the socket to a remote host (RemoteForward), where the xclip
+# stand-in in bin/ asks it on behalf of Claude Code's image paste.
+set -u
+
+IFS= read -r req || exit 0
+req=${req%$'\r'}
+
+# The same test Claude Code makes locally: can the clipboard be read as PNG?
+# Coerced in memory only; nothing is printed.
+has_image() {
+  [ "$(osascript -e 'try' -e 'set img to (the clipboard as «class PNGf»)' -e 'return "yes"' \
+        -e 'end try' -e 'return "no"' 2>/dev/null)" = yes ]
+}
+
+case "$req" in
+  targets)
+    has_image && echo image/png
+    ;;
+  png)
+    has_image || exit 0
+    tmp=$(mktemp -t clip-bridge) || exit 1
+    trap 'rm -f "$tmp"' EXIT
+    osascript -e 'set img to (the clipboard as «class PNGf»)' \
+      -e "set f to open for access POSIX file \"$tmp\" with write permission" \
+      -e 'set eof f to 0' -e 'write img to f' -e 'close access f' >/dev/null 2>&1 &&
+      cat "$tmp"
+    ;;
+esac
+exit 0
