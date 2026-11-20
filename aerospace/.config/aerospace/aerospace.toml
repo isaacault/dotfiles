@@ -49,7 +49,7 @@ key-mapping.preset = 'qwerty'
 
 [gaps]
 outer.bottom =        [{monitor.'^built-in retina display$' = 0 }, 5]
-outer.top =        [{monitor.'^built-in retina display$' = 15 }, 46]
+outer.top =        [{monitor.'^built-in retina display$' = 15 }, {monitor.'^sidecar' = 5 }, 46] # no sketchybar on the Sidecar iPad
 outer.left =       0
 outer.right =      0
 inner.horizontal = 5
