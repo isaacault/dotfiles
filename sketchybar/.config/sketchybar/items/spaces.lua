@@ -43,24 +43,64 @@ local spaceConfigs <const> = {
   ["10"] = { icon = "󰊻", name = "Meeting" },
 }
 
-local function selectCurrentWorkspace(focusedWorkspaceName)
-  for sid, item in pairs(spaces) do
-    if item ~= nil then
-      local isSelected = sid == constants.items.SPACES .. "." .. focusedWorkspaceName
-      item:set({
-        icon = { color = isSelected and settings.colors.bg1 or settings.colors.white },
-        label = { color = isSelected and settings.colors.bg1 or settings.colors.white },
-        background = { color = isSelected and settings.colors.white or settings.colors.bg1 },
-      })
-    end
-  end
+local ipadItemName <const> = constants.items.SPACES .. ".ipad"
+local ipadItem = nil
 
+-- Highlight states: focused workspace is filled white; the workspace showing on the
+-- *other* monitor (Mac vs. Sidecar iPad) is filled purple; everything else is plain.
+local function styleItem(item, state)
+  local bg, fg = settings.colors.bg1, settings.colors.white
+  if state == "focused" then
+    bg, fg = settings.colors.white, settings.colors.bg1
+  elseif state == "visible" then
+    bg = settings.colors.bg2
+  end
+  item:set({
+    icon = { color = fg },
+    label = { color = fg },
+    background = { color = bg },
+  })
 end
 
-local function findAndSelectCurrentWorkspace()
-  sbar.exec(constants.aerospace.GET_CURRENT_WORKSPACE, function(focusedWorkspaceOutput)
-    local focusedWorkspaceName = focusedWorkspaceOutput:match("[^\r\n]+")
-    selectCurrentWorkspace(focusedWorkspaceName)
+local function isBuiltIn(monitorName)
+  return monitorName:lower():find("built%-in", 1, false) ~= nil
+end
+
+local function refreshWorkspaces()
+  sbar.exec(constants.aerospace.GET_CURRENT_WORKSPACE, function(focusedOutput)
+    local focused = focusedOutput:match("[^\r\n]+")
+    sbar.exec(constants.aerospace.LIST_VISIBLE_WORKSPACES, function(visibleOutput)
+      local visible = {}
+      local ipadWorkspace = nil
+      for line in visibleOutput:gmatch("[^\r\n]+") do
+        local workspace, monitor = line:match("^(.-)|(.*)$")
+        if workspace then
+          visible[workspace] = true
+          if not isBuiltIn(monitor) then
+            ipadWorkspace = ipadWorkspace or workspace
+          end
+        end
+      end
+
+      for sid, item in pairs(spaces) do
+        local workspace = sid:sub(#constants.items.SPACES + 2)
+        local state = (workspace == focused and "focused") or (visible[workspace] and "visible") or "idle"
+        styleItem(item, state)
+      end
+
+      if ipadItem ~= nil then
+        if ipadWorkspace then
+          ipadItem:set({
+            drawing = true,
+            icon = { string = ipadWorkspace },
+            click_script = "aerospace workspace " .. ipadWorkspace,
+          })
+          styleItem(ipadItem, ipadWorkspace == focused and "focused" or "visible")
+        else
+          ipadItem:set({ drawing = false })
+        end
+      end
+    end)
   end)
 end
 
@@ -93,10 +133,21 @@ end
 local function createWorkspaces()
   sbar.exec(constants.aerospace.LIST_ALL_WORKSPACES, function(workspacesOutput)
     for workspaceName in workspacesOutput:gmatch("[^\r\n]+") do
-      addWorkspaceItem(workspaceName)
+      -- skip the throwaway workspaces aerospace creates on extra monitors (e.g. "11")
+      if spaceConfigs[workspaceName] then
+        addWorkspaceItem(workspaceName)
+      end
     end
 
-    findAndSelectCurrentWorkspace()
+    -- One item for whatever workspace is showing on the Sidecar iPad (hidden if no iPad)
+    ipadItem = sbar.add("item", ipadItemName, {
+      drawing = false,
+      icon = { string = "", color = settings.colors.white },
+      label = { string = "iPad", color = settings.colors.white, padding_left = 4 },
+      background = { color = settings.colors.bg2 },
+    })
+
+    refreshWorkspaces()
   end)
 end
 
@@ -105,8 +156,9 @@ swapWatcher:subscribe(constants.events.SWAP_MENU_AND_SPACES, function(env)
   sbar.set("/" .. constants.items.SPACES .. "\\..*/", { drawing = isShowingSpaces })
 end)
 
-currentWorkspaceWatcher:subscribe(constants.events.AEROSPACE_WORKSPACE_CHANGED, function(env)
-  selectCurrentWorkspace(env.FOCUSED_WORKSPACE)
+-- display_change covers the iPad connecting/disconnecting
+currentWorkspaceWatcher:subscribe({ constants.events.AEROSPACE_WORKSPACE_CHANGED, "display_change" }, function()
+  refreshWorkspaces()
 end)
 
 createWorkspaces()

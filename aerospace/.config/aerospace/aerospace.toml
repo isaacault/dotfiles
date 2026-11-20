@@ -150,9 +150,10 @@ alt-slash = 'exec-and-forget pkill -x cheatsheet || ~/.config/aerospace/cheatshe
 cmd-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # Multiple monitors (e.g. Sidecar iPad). cmd-h/j/k/l above already cross into an adjacent
-# monitor at the edge of a workspace; these are the direct "jump" keys.
-alt-m = 'focus-monitor --wrap-around next'
-alt-shift-m = 'move-node-to-monitor --wrap-around --focus-follows-window next'
+# monitor at the edge of a workspace; these are the direct "jump" keys. cmd-m also replaces
+# the macOS "Minimize" shortcut, which aerospace swallows.
+cmd-m = 'focus-monitor --wrap-around next'
+cmd-shift-m = 'move-node-to-monitor --wrap-around --focus-follows-window next'
 cmd-alt-h = []
 
 cmd-shift-s = [

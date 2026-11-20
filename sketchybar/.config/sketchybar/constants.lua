@@ -21,6 +21,7 @@ local items <const> = {
 local aerospace <const> = {
   LIST_ALL_WORKSPACES = "aerospace list-workspaces --all",
   GET_CURRENT_WORKSPACE = "aerospace list-workspaces --focused",
+  LIST_VISIBLE_WORKSPACES = "aerospace list-workspaces --monitor all --visible --format '%{workspace}|%{monitor-name}'",
 }
 
 return {
