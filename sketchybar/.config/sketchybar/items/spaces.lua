@@ -92,7 +92,6 @@ local function refreshWorkspaces()
         if extraWorkspace then
           extraItem:set({
             drawing = true,
-            label = { string = extraWorkspace },
             click_script = "aerospace workspace " .. extraWorkspace,
           })
           styleItem(extraItem, extraWorkspace == focused and "focused" or "visible")
@@ -144,7 +143,7 @@ local function createWorkspaces()
     extraItem = sbar.add("item", extraItemName, {
       drawing = false,
       icon = { string = "󰍹", color = settings.colors.white },
-      label = { string = "", color = settings.colors.white, padding_left = 4 },
+      label = { string = "M", color = settings.colors.white, padding_left = 4 }, -- cmd-m jumps here
       background = { color = settings.colors.bg2 },
     })
 
