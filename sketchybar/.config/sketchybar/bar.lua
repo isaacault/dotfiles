@@ -1,7 +1,7 @@
 local settings = require("config.settings")
 
 sbar.bar({
-	display = "main", -- only the primary display; keeps the bar off the Sidecar iPad
+	display = "main", -- only the primary display; keeps the bar off extra displays (iPad, monitors)
 	topmost = "window",
 	height = settings.dimens.graphics.bar.height,
 	color = settings.colors.bar.transparent,
