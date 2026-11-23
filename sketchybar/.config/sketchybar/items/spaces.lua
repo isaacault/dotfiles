@@ -43,11 +43,11 @@ local spaceConfigs <const> = {
   ["10"] = { icon = "󰊻", name = "Meeting" },
 }
 
-local ipadItemName <const> = constants.items.SPACES .. ".ipad"
-local ipadItem = nil
+local extraItemName <const> = constants.items.SPACES .. ".ipad"
+local extraItem = nil
 
 -- Highlight states: focused workspace is filled white; the workspace showing on the
--- *other* monitor (Mac vs. Sidecar iPad) is filled purple; everything else is plain.
+-- *other* monitor (built-in vs. any extra display) is filled purple; everything else is plain.
 local function styleItem(item, state)
   local bg, fg = settings.colors.bg1, settings.colors.white
   if state == "focused" then
@@ -71,13 +71,13 @@ local function refreshWorkspaces()
     local focused = focusedOutput:match("[^\r\n]+")
     sbar.exec(constants.aerospace.LIST_VISIBLE_WORKSPACES, function(visibleOutput)
       local visible = {}
-      local ipadWorkspace = nil
+      local extraWorkspace = nil
       for line in visibleOutput:gmatch("[^\r\n]+") do
         local workspace, monitor = line:match("^(.-)|(.*)$")
         if workspace then
           visible[workspace] = true
           if not isBuiltIn(monitor) then
-            ipadWorkspace = ipadWorkspace or workspace
+            extraWorkspace = extraWorkspace or workspace
           end
         end
       end
@@ -88,16 +88,16 @@ local function refreshWorkspaces()
         styleItem(item, state)
       end
 
-      if ipadItem ~= nil then
-        if ipadWorkspace then
-          ipadItem:set({
+      if extraItem ~= nil then
+        if extraWorkspace then
+          extraItem:set({
             drawing = true,
-            icon = { string = ipadWorkspace },
-            click_script = "aerospace workspace " .. ipadWorkspace,
+            label = { string = extraWorkspace },
+            click_script = "aerospace workspace " .. extraWorkspace,
           })
-          styleItem(ipadItem, ipadWorkspace == focused and "focused" or "visible")
+          styleItem(extraItem, extraWorkspace == focused and "focused" or "visible")
         else
-          ipadItem:set({ drawing = false })
+          extraItem:set({ drawing = false })
         end
       end
     end)
@@ -139,11 +139,12 @@ local function createWorkspaces()
       end
     end
 
-    -- One item for whatever workspace is showing on the Sidecar iPad (hidden if no iPad)
-    ipadItem = sbar.add("item", ipadItemName, {
+    -- One item for whatever workspace is showing on an extra display (iPad, monitor, TV),
+    -- hidden when only the built-in display is connected. Deliberately generic: a monitor icon.
+    extraItem = sbar.add("item", extraItemName, {
       drawing = false,
-      icon = { string = "", color = settings.colors.white },
-      label = { string = "iPad", color = settings.colors.white, padding_left = 4 },
+      icon = { string = "󰍹", color = settings.colors.white },
+      label = { string = "", color = settings.colors.white, padding_left = 4 },
       background = { color = settings.colors.bg2 },
     })
 
