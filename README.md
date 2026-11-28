@@ -27,19 +27,30 @@ Edit either path; `git status` here shows the change.
 ## Fresh machine
 
 ```sh
-git clone https://github.com/isaacault/dotfiles ~/dotfiles
+git clone https://github.com/isaacault/dotfiles ~/dotfiles   # any path works
 cd ~/dotfiles
 scripts/install-packages.sh [--devtools] [--gui] [--extras]   # see "Package lists" below
 scripts/fetch-plugins.sh                   # pinned tmux plugins
 ./install.sh -n                            # dry run: what would be linked
 ./install.sh [--gui]                       # link it
+scripts/macos-defaults.sh                  # macOS: free cmd-shift-3/4/5 for aerospace
 ```
+
+The clone can live anywhere (`~/dotfiles` is just the example used below):
+every script finds the repo from its own location, and stow writes relative
+links. Moving the clone later breaks the links, so re-run `./install.sh` from
+the new place (and update the footer-status path, below).
 
 Stow refuses to overwrite an existing real file. If `./install.sh` reports a
 conflict, diff the existing file against the repo and move one aside.
 
 `--gui` adds alacritty, plus sway/swaync/waybar on Linux (installed from the `--gui` package lists) or aerospace/sketchybar
-on macOS. On macOS also run `scripts/build-swift-tools.sh` once: it compiles
+on macOS. On macOS, Homebrew disabled the alacritty cask (unsigned, fails
+Gatekeeper), so `install-packages.sh --gui` installs the pinned upstream release
+into `/Applications` with `scripts/install-alacritty.sh`. Homebrew 7 also refuses
+third-party taps until they are trusted; `install-packages.sh` runs
+`brew trust --tap` for each tap a Brewfile names before bundling it, so to run
+`brew bundle` by hand, trust its taps first. On macOS also run `scripts/build-swift-tools.sh` once: it compiles
 the aerospace cheat sheet, the sketchybar pomodoro panel and the Wi-Fi name
 helper from the Swift sources (the binaries are gitignored build output). The
 Wi-Fi helper needs Location Services once, because macOS hides the network
@@ -49,8 +60,8 @@ and click Allow (repeat after a rebuild). Without it the widget shows
 themselves come from `packages/Brewfile.gui`; sketchybar's Lua module (SbarLua)
 is not packaged: `scripts/install-packages.sh --gui` builds it with
 `scripts/install-sbarlua.sh` into `~/.local/share/sketchybar_lua`. The script pins
-a SbarLua commit that embeds Lua 5.4 to match Homebrew's `lua`, since upstream
-HEAD moved to Lua 5.5 (`--force` rebuilds).
+a SbarLua commit whose embedded Lua (5.5) matches Homebrew's `lua`; bump the
+pin when Homebrew's Lua changes major.minor (`--force` rebuilds).
 Packages can also be
 linked individually: `stow --no-folding -t ~ nvim`. `--no-folding` matters:
 it stops stow linking whole directories, which would let fetched plugins
@@ -58,6 +69,10 @@ land inside this repo.
 
 On macOS, Caps Lock -> Control is a system setting, not a file: System Settings >
 Keyboard > Keyboard Shortcuts > Modifier Keys.
+`scripts/macos-defaults.sh` applies the system settings that can be scripted:
+it turns off the cmd-shift-3/4/5 screenshot shortcuts, which macOS would
+otherwise take before aerospace's cmd-shift-N "send window to workspace N"
+(ctrl-cmd-shift-3/4, screenshot to clipboard, still work).
 
 ## Package lists
 

@@ -7,12 +7,12 @@
 #     --check  only report whether it is installed (exit 0 if so, 1 if not)
 #
 # Pinned on purpose: SbarLua's makefile embeds its own Lua, and the .so must
-# match the Lua that runs the config (Homebrew `lua`, 5.4.x). Upstream moved to
-# Lua 5.5 in dba9cc42; this is its parent, the last commit that embeds 5.4.7.
+# match the Lua that runs the config (Homebrew `lua`, 5.5.x). dba9cc42 is the
+# commit that moved to Lua 5.5.0; its parent 437bd203 was the last on 5.4.7.
 # Bump the pin only together with Homebrew's lua major.minor.
 set -euo pipefail
 
-PIN=437bd2031da38ccda75827cb7548e7baa4aa9978
+PIN=dba9cc421b868c918d5c23c408544a28aadf2f2f
 REPO=https://github.com/FelixKratz/SbarLua.git
 DEST="$HOME/.local/share/sketchybar_lua"
 
@@ -56,10 +56,10 @@ if ! command -v lua >/dev/null 2>&1; then
   exit 1
 fi
 case "$(lua -v 2>&1)" in
-  "Lua 5.4."*) ;;
+  "Lua 5.5."*) ;;
   *)
-    echo "lua is not 5.4.x ($(lua -v 2>&1)); the pinned SbarLua embeds Lua 5.4 and would not match." >&2
-    echo "Install Lua 5.4, or update PIN in $0 together with the Lua version." >&2
+    echo "lua is not 5.5.x ($(lua -v 2>&1)); the pinned SbarLua embeds Lua 5.5 and would not match." >&2
+    echo "Install Lua 5.5, or update PIN in $0 together with the Lua version." >&2
     exit 1
     ;;
 esac
@@ -71,4 +71,4 @@ git clone --quiet "$REPO" "$tmp/SbarLua"
 git -C "$tmp/SbarLua" checkout --quiet "$PIN"
 (cd "$tmp/SbarLua" && make install)
 
-echo "Installed $DEST/sketchybar.so (SbarLua ${PIN:0:8}, Lua 5.4)"
+echo "Installed $DEST/sketchybar.so (SbarLua ${PIN:0:8}, Lua 5.5)"

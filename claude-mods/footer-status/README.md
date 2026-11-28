@@ -44,11 +44,12 @@ it into the name the `/model` picker shows (`Opus 5.5`); a `[1m]` ID gets
 
 It is loaded from this folder, not linked into `~/.claude`: Claude Code reads
 a plugin without following symlinks, so a stowed copy would not load. Try it
-for one session with `claude --plugin-dir ~/dotfiles/claude-mods/footer-status`,
-or for every session add to `~/.claude/settings.json`:
+for one session with `claude --plugin-dir <repo>/claude-mods/footer-status`,
+or for every session add to `~/.claude/settings.json`, with `<repo>` spelled
+out as an absolute path (settings values do not expand `~`):
 
 ```json
-"env": { "CLAUDE_CODE_PLUGIN_DIRS": "~/dotfiles/claude-mods/footer-status" }
+"env": { "CLAUDE_CODE_PLUGIN_DIRS": "/Users/you/dotfiles/claude-mods/footer-status" }
 ```
 
 Remove any `statusLine` entry from settings.json at the same time, or both rows

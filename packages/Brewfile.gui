@@ -4,7 +4,6 @@
 tap "felixkratz/formulae"   # sketchybar
 tap "nikitabobko/tap"       # aerospace
 
-cask "alacritty"
 cask "aerospace"
 
 brew "sketchybar"
@@ -15,6 +14,9 @@ cask "font-jetbrains-mono-nerd-font"   # alacritty and sketchybar
 cask "font-space-mono-nerd-font"       # sketchybar
 cask "font-sketchybar-app-font"        # app icons in the bar
 
-# Not installed by brew: SbarLua itself. scripts/install-packages.sh --gui runs
-# scripts/install-sbarlua.sh, which builds a pinned SbarLua (Lua 5.4, matching
+# Not installed by brew: alacritty, whose cask Homebrew disabled on 2026-09-01
+# (unsigned, fails Gatekeeper); scripts/install-alacritty.sh installs the pinned
+# upstream release into /Applications instead.
+# Also not installed by brew: SbarLua itself. scripts/install-packages.sh --gui runs
+# scripts/install-sbarlua.sh, which builds a pinned SbarLua (Lua 5.5, matching
 # the brew lua above) into ~/.local/share/sketchybar_lua.

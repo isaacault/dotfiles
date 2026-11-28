@@ -42,16 +42,29 @@ done
 # package names from a manifest: one per line, blank lines and # comments ignored
 pkgs() { grep -v -E '^[[:space:]]*(#|$)' "$ROOT/packages/$1"; }
 
+# bundle <Brewfile>: trust the third-party taps it names, then install it.
+# Homebrew (since 7.0) refuses to load a non-official tap until it is trusted,
+# and a Brewfile cannot say so itself. Trust is stored under $XDG_CONFIG_HOME
+# (~/.homebrew when that is unset), so it is re-applied on every run: a shell
+# without .profile's XDG_CONFIG_HOME would otherwise not see it.
+bundle() {
+  local file="$ROOT/packages/$1" taps
+  taps="$(sed -nE 's/^[[:space:]]*tap "([^"]+)".*/\1/p' "$file")"
+  [ -n "$taps" ] && echo "$taps" | xargs brew trust --tap
+  brew bundle --file="$file"
+}
+
 if [ "$(uname)" = "Darwin" ]; then
   command -v brew >/dev/null 2>&1 || { echo "Homebrew required first: https://brew.sh" >&2; exit 1; }
-  brew bundle --file="$ROOT/packages/Brewfile"
-  [ "$devtools" -eq 1 ] && brew bundle --file="$ROOT/packages/Brewfile.devtools"
+  bundle Brewfile
+  [ "$devtools" -eq 1 ] && bundle Brewfile.devtools
   if [ "$gui" -eq 1 ]; then
-    brew bundle --file="$ROOT/packages/Brewfile.gui"
-    # sketchybar's Lua module is not a brew package; build the pinned version
+    bundle Brewfile.gui
+    # neither is a brew package: alacritty's cask is disabled, SbarLua was never packaged
+    "$ROOT/scripts/install-alacritty.sh"
     "$ROOT/scripts/install-sbarlua.sh"
   fi
-  [ "$extras" -eq 1 ] && brew bundle --file="$ROOT/packages/Brewfile.extras"
+  [ "$extras" -eq 1 ] && bundle Brewfile.extras
 else
   [ "$extras" -eq 1 ] && echo "note: --extras has no Linux package list; ignoring" >&2
 
