@@ -4,6 +4,13 @@ import = ["~/.config/alacritty/catppuccin-mocha.toml"]
 [env]
 TERM = "alacritty"
 
+# Always start bash, whatever login shell the app was launched with. Prefers
+# Homebrew's bash 5 over macOS's /bin/bash 3.2, and exports SHELL so tmux opens
+# bash panes too. Shared with Linux, hence the search instead of a fixed path.
+[terminal.shell]
+program = "/bin/sh"
+args = ["-c", "for b in /opt/homebrew/bin/bash /usr/local/bin/bash /usr/bin/bash /bin/bash; do [ -x \"$b\" ] && SHELL=\"$b\" exec \"$b\" --login; done; exec \"${SHELL:-/bin/sh}\" -l"]
+
 [window]
 opacity = 0.85
 blur = true
