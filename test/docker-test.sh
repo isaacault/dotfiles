@@ -22,7 +22,7 @@ docker run --rm -v "$SRC:/dotfiles:ro" ubuntu:24.04 bash -euo pipefail -c '
     test -f \$HOME/.config/tmux/tmux.conf
     test -f \$HOME/.config/nvim/init.lua
     test -f \$HOME/.config/starship.toml
-    grep -q isaac.ault@gmail.com \$HOME/.gitconfig
+    grep -q 22088317+isaacault@users.noreply.github.com \$HOME/.gitconfig
 
     # plugins fetched (pinned archives)
     test -f \$HOME/.config/tmux/plugins/tpm/tpm

@@ -105,9 +105,9 @@ newer, or Fedora; Nerd Fonts are not packaged, so download them into
 
 ## Git identity
 
-- default: `isaac.ault@gmail.com`
+- default: `22088317+isaacault@users.noreply.github.com`
 - work machines: put the work identity in `~/.gitconfig.local` (untracked)
-- **`isaacault/*` GitHub repos: always `isaac.ault@gmail.com`, on any
+- **`isaacault/*` GitHub repos: always `22088317+isaacault@users.noreply.github.com`, on any
   machine.** An `includeIf hasconfig:remote.*.url` rule pulls in
   `~/.config/git/personal`, and it is ordered after the local include so it wins.
 
