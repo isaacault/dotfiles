@@ -60,7 +60,7 @@ PY
 }
 
 # Only the exact reads Claude Code makes are answered here.
-sel=primary target= out=0 expect= other=0
+sel=primary target='' out=0 expect='' other=0
 for a in "$@"; do
   if [ -n "$expect" ]; then
     case $expect in sel) sel=$a ;; target) target=$a ;; esac
