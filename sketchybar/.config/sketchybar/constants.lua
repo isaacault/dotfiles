@@ -3,9 +3,7 @@ local events <const> = {
   SWAP_MENU_AND_SPACES = "swap_menu_and_spaces",
   SEND_MESSAGE = "send_message",
   HIDE_MESSAGE = "hide_message",
-  POMODORO_TOGGLE = "pomodoro_toggle",
-  POMODORO_RESET = "pomodoro_reset",
-  POMODORO_SETTINGS = "pomodoro_settings",
+  MENUBAR_VISIBILITY = "menubar_visibility",
 }
 
 local items <const> = {
@@ -15,7 +13,7 @@ local items <const> = {
   WIFI = "widgets.wifi",
   BATTERY = "widgets.battery",
   CALENDAR = "widgets.calendar",
-  POMODORO = "widgets.pomodoro",
+  MENUBAR = "menubar",
 }
 
 local aerospace <const> = {

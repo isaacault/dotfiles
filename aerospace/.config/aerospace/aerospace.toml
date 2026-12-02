@@ -97,10 +97,6 @@ cmd-g = 'mode join'
 cmd-ctrl-shift-f = 'macos-native-fullscreen'
 cmd-shift-f = 'fullscreen'
 
-alt-p = 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger pomodoro_toggle'
-alt-shift-p = 'exec-and-forget /opt/homebrew/bin/sketchybar --trigger pomodoro_reset'
-alt-shift-slash = 'exec-and-forget pkill -x pomodoro-panel || ~/.config/sketchybar/pomodoro/pomodoro-panel' # pomodoro history & settings
-
 alt-g = 'split horizontal'
 alt-v = 'split vertical'
 

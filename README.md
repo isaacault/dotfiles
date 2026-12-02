@@ -52,7 +52,7 @@ into `/Applications` with `scripts/install-alacritty.sh`. Homebrew 7 also refuse
 third-party taps until they are trusted; `install-packages.sh` runs
 `brew trust --tap` for each tap a Brewfile names before bundling it, so to run
 `brew bundle` by hand, trust its taps first. On macOS also run `scripts/build-swift-tools.sh` once: it compiles
-the aerospace cheat sheet, the sketchybar pomodoro panel and the Wi-Fi name
+the aerospace cheat sheet, the sketchybar menu bar watcher and the Wi-Fi name
 helper from the Swift sources (the binaries are gitignored build output). The
 Wi-Fi helper needs Location Services once, because macOS hides the network
 name from command-line tools: `open ~/.config/sketchybar/wifi-ssid/wifi-ssid.app`
