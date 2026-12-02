@@ -4,7 +4,6 @@
 # build output (gitignored); they land next to the linked config, which is a
 # real directory because install.sh stows with --no-folding.
 #   aerospace/cheatsheet                alt-/ cheat sheet window
-#   sketchybar/pomodoro/pomodoro-panel  pomodoro history & settings panel
 #   sketchybar/wifi-ssid/wifi-ssid.app  Wi-Fi network name for the wifi widget
 set -euo pipefail
 
@@ -14,7 +13,6 @@ command -v swiftc >/dev/null 2>&1 || { echo "swiftc not found (xcode-select --in
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 swiftc -O "$CONFIG/aerospace/cheatsheet.swift" -o "$CONFIG/aerospace/cheatsheet"
-swiftc -O "$CONFIG/sketchybar/pomodoro/pomodoro-panel.swift" -o "$CONFIG/sketchybar/pomodoro/pomodoro-panel"
 
 # wifi-ssid is an .app bundle, not a bare binary: the Location Services
 # permission it needs is tied to the bundle id in its Info.plist, and the
@@ -25,6 +23,6 @@ swiftc -O "$CONFIG/sketchybar/wifi-ssid/wifi-ssid.swift" -o "$app/Contents/MacOS
 cp "$CONFIG/sketchybar/wifi-ssid/Info.plist" "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 
-echo "built cheatsheet, pomodoro-panel and wifi-ssid.app"
+echo "built cheatsheet and wifi-ssid.app"
 echo "wifi-ssid needs Location Services once (and again after a rebuild):"
 echo "  open \"$app\"    then click Allow"

@@ -313,12 +313,6 @@ local text <const> = {
       router = "󰑩",
       vpn = "󱚿",
     },
-    pomodoro = {
-      focus = "󱎫",
-      short_break = "󰅶",
-      long_break = "󰒲",
-      paused = "󰏤",
-    },
     media = {
       back = "",
       forward = "",

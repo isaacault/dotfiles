@@ -41,7 +41,7 @@ conflict, diff the existing file against the repo and move one aside.
 
 `--gui` adds alacritty, plus sway/swaync/waybar on Linux (installed from the `--gui` package lists) or aerospace/sketchybar
 on macOS. On macOS also run `scripts/build-swift-tools.sh` once: it compiles
-the aerospace cheat sheet, the sketchybar pomodoro panel and the Wi-Fi name
+the aerospace cheat sheet and the Wi-Fi name
 helper from the Swift sources (the binaries are gitignored build output). The
 Wi-Fi helper needs Location Services once, because macOS hides the network
 name from command-line tools: `open ~/.config/sketchybar/wifi-ssid/wifi-ssid.app`
