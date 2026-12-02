@@ -10,7 +10,7 @@ local function exists(file)
   return ok, err
 end
 
--- SbarLua is built by scripts/install-sbarlua.sh (pinned to a Lua 5.4 build),
+-- SbarLua is built by scripts/install-sbarlua.sh (pinned to a Lua 5.5 build),
 -- never at bar start: an unpinned build can embed a Lua that doesn't match.
 if not exists(sbarpath .. "sketchybar.so") then
   error("SbarLua is not installed: run scripts/install-sbarlua.sh from the dotfiles repo")

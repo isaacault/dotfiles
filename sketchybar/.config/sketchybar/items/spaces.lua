@@ -22,25 +22,11 @@ local currentWorkspaceWatcher = sbar.add("item", {
 -- Modify this file with Visual Studio Code - at least vim does have problems with the icons
 -- copy "Icons" from the nerd fonts cheat sheet and replace icon and name accordingly below
 -- https://www.nerdfonts.com/cheat-sheet
+-- Workspaces not listed here are labelled with their number.
 local spaceConfigs <const> = {
   ["1"] = { icon = "󱞁", name = "Notes" },
   ["2"] = { icon = "", name = "Terminal" },
   ["3"] = { icon = "󰖟", name = "Browser" },
-  ["4"] = { icon = "4", name = "" },
-  -- ["4"] = { icon = "󰖟", name = "Browser" },
-  -- ["4"] = { icon = "", name = "AltBrowser" },
-  -- ["5"] = { icon = "", name = "Remote" },
-  -- ["6"] = { icon = "", name = "Database" },
-  ["5"] = { icon = "5", name = "" },
-  ["6"] = { icon = "6", name = "" },
-  -- ["6"] = { icon = "󰊻", name = "Chat" },
-  ["7"] = { icon = "", name = "Music" },
-  ["8"] = { icon = "", name = "Chat" },
-  ["9"] = { icon = "", name = "Mail" },
-  -- ["8"] = { icon = "", name = "Music" },
-  -- ["9"] = { icon = "󰌾", name = "Secrets" },
-  -- ["10"] = { icon = "", name = "Meeting" },
-  ["10"] = { icon = "󰊻", name = "Meeting" },
 }
 
 local extraItemName <const> = constants.items.SPACES .. ".ipad"

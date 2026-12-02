@@ -18,7 +18,7 @@ HOME="$H1" "$SRC/install.sh" --gui
 [ -f "$H1/.config/nvim/init.lua" ]            || fail "nvim missing"
 [ -f "$H1/.config/starship.toml" ]            || fail "starship missing"
 [ -f "$H1/.config/alacritty/alacritty.toml" ] || fail "alacritty missing (--gui)"
-grep -q isaac.ault@gmail.com "$H1/.gitconfig" || fail "personal email not set"
+grep -q 22088317+isaacault@users.noreply.github.com "$H1/.gitconfig" || fail "personal email not set"
 [ -f "$H1/.claude/keybindings.json" ]         || fail "claude keybindings missing"
 if [ "$(uname)" = "Linux" ]; then
   [ -f "$H1/.config/sway/config" ]            || fail "sway missing (--gui)"

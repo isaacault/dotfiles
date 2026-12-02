@@ -40,7 +40,6 @@ brew "poppler"
 cask "cassette"
 cask "flowvision"
 cask "libreoffice"
-cask "qutebrowser"
 
 # apps and fonts
 cask "android-commandlinetools"
