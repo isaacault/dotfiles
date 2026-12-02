@@ -112,9 +112,9 @@ host out.
 Caps Lock -> Control is a macOS setting (System Settings > Keyboard > Keyboard
 Shortcuts > Modifier Keys), not a file in the repo. Karabiner-Elements was tried
 for it and dropped: it needs Login Items and Input Monitoring permissions, and
-one remap does not justify the extra moving parts. Two
-small Swift helpers (aerospace's cheat sheet and sketchybar's Wi-Fi name
-reader) are committed as source only;
+one remap does not justify the extra moving parts. Three
+small Swift helpers (aerospace's cheat sheet, sketchybar's Wi-Fi name reader
+and its menu bar watcher) are committed as source only;
 `scripts/build-swift-tools.sh` compiles them into the live config dirs. Build
 output is gitignored, never tracked. The Wi-Fi reader is an `.app` bundle
 holding Location Services permission: since macOS 14.4 that is the only way

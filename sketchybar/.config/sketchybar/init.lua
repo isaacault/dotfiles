@@ -10,6 +10,7 @@ require("config")
 require("bar")
 require("default")
 require("items")
+require("menubar")
 
 sbar.end_config()
 sbar.event_loop()

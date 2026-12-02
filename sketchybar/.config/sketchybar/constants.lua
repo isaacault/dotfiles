@@ -3,6 +3,7 @@ local events <const> = {
   SWAP_MENU_AND_SPACES = "swap_menu_and_spaces",
   SEND_MESSAGE = "send_message",
   HIDE_MESSAGE = "hide_message",
+  MENUBAR_VISIBILITY = "menubar_visibility",
 }
 
 local items <const> = {
@@ -12,6 +13,7 @@ local items <const> = {
   WIFI = "widgets.wifi",
   BATTERY = "widgets.battery",
   CALENDAR = "widgets.calendar",
+  MENUBAR = "menubar",
 }
 
 local aerospace <const> = {
