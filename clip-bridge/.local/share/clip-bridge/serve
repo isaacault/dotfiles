@@ -26,7 +26,7 @@ case "$req" in
     ;;
   png)
     has_image || exit 0
-    tmp=$(mktemp -t clip-bridge) || exit 1
+    tmp=$(mktemp "${TMPDIR:-/tmp}/clip-bridge.XXXXXX") || exit 1
     trap 'rm -f "$tmp"' EXIT
     osascript -e 'set img to (the clipboard as «class PNGf»)' \
       -e "set f to open for access POSIX file \"$tmp\" with write permission" \
