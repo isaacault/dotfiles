@@ -118,8 +118,10 @@ end
 local function createWorkspaces()
   sbar.exec(constants.aerospace.LIST_ALL_WORKSPACES, function(workspacesOutput)
     for workspaceName in workspacesOutput:gmatch("[^\r\n]+") do
-      -- skip the throwaway workspaces aerospace creates on extra monitors (e.g. "11")
-      if spaceConfigs[workspaceName] then
+      -- keep the persistent 1-10 (aerospace.toml); skip the throwaway workspaces
+      -- aerospace creates on extra monitors (e.g. "11")
+      local n = tonumber(workspaceName)
+      if spaceConfigs[workspaceName] or (n and n >= 1 and n <= 10) then
         addWorkspaceItem(workspaceName)
       end
     end

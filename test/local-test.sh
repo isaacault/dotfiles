@@ -30,6 +30,9 @@ else
   [ -f "$H1/.config/aerospace/aerospace.toml" ]  || fail "aerospace missing (--gui)"
   [ -f "$H1/.config/sketchybar/sketchybarrc" ]   || fail "sketchybar missing (--gui)"
   [ ! -e "$SRC/aerospace/.config/aerospace/cheatsheet" ] || fail "built binary leaked into the repo"
+  [ -x "$H1/.config/aerospace/cheatsheet" ]      || fail "cheatsheet not built"
+  [ -x "$H1/.config/sketchybar/menubar/menubar-watch" ] || fail "menubar-watch not built"
+  codesign --verify "$H1/.config/sketchybar/wifi-ssid/wifi-ssid.app" || fail "wifi-ssid.app not built or signed"
 fi
 [ ! -e "$H1/README.md" ]                      || fail "README leaked"
 [ ! -e "$H1/docs" ]                           || fail "docs leaked"
@@ -39,8 +42,9 @@ HOME="$H1" XDG_CONFIG_HOME="$H1/.config" "$SRC/scripts/fetch-plugins.sh"
 [ -f "$H1/.config/tmux/plugins/tpm/tpm" ]     || fail "plugin tpm not fetched"
 [ ! -e "$SRC/tmux/.config/tmux/plugins" ]     || fail "plugins leaked into the repo"
 
-# re-running must be a no-op, not an error
-HOME="$H1" "$SRC/install.sh" --gui
+# re-running must be a no-op, not an error (and must not rebuild the Swift helpers)
+out="$(HOME="$H1" "$SRC/install.sh" --gui)"
+case "$out" in *built*) fail "re-run rebuilt Swift helpers: $out" ;; esac
 
 ! grep -qrE '(nvapi-|glpat-|ghp_)' "$H1/.bashrc" "$H1/.gitconfig" \
                                               || fail "secret pattern in linked home"

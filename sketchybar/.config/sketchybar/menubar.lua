@@ -19,8 +19,8 @@ local watcher = sbar.add("item", constants.items.MENUBAR .. ".watcher", {
 
 watcher:subscribe(constants.events.MENUBAR_VISIBILITY, function(env)
   local shown = env.VISIBLE == "on"
-  -- Out fast (the menu bar is already on its way down), back at leisure.
-  sbar.animate("tanh", shown and 6 or 15, function()
+  -- Fast both ways: going out, the menu bar is already on its way down.
+  sbar.animate("tanh", 6, function()
     sbar.bar({ y_offset = shown and -(bar.height + bar.offset) or bar.offset })
   end)
 end)
