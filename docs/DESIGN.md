@@ -36,6 +36,9 @@ configs; none of the managed ones do), and no per-machine file generation.
    `.gitignore` excludes `*.local` and `*.work` as a safety net.
 4. **Provisioning is opt-in.** `install.sh` only links; packages install only
    when `scripts/install-packages.sh` is run. Keeps work/ssh boxes config-only.
+   One exception: on macOS `install.sh --gui` also compiles the repo's own Swift
+   helpers when their source changed. Nothing is downloaded, and a pull that
+   adds or changes a helper would otherwise leave it silently missing or old.
 5. **bash everywhere, starship prompt.** zsh + pure was dropped on
    2026-11-03: the bash config already matched it (vi mode, fzf, completion
    tweaks, history), and one shell means one config. Given up: syntax
@@ -115,7 +118,8 @@ for it and dropped: it needs Login Items and Input Monitoring permissions, and
 one remap does not justify the extra moving parts. Three
 small Swift helpers (aerospace's cheat sheet, sketchybar's Wi-Fi name reader
 and its menu bar watcher) are committed as source only;
-`scripts/build-swift-tools.sh` compiles them into the live config dirs. Build
+`scripts/build-swift-tools.sh` (run by `install.sh --gui`) compiles them into the
+live config dirs, skipping any that are up to date. Build
 output is gitignored, never tracked. The Wi-Fi reader is an `.app` bundle
 holding Location Services permission: since macOS 14.4 that is the only way
 any process gets the network name, so this one permission is accepted (the

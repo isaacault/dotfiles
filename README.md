@@ -51,9 +51,11 @@ Gatekeeper), so `install-packages.sh --gui` installs the pinned upstream release
 into `/Applications` with `scripts/install-alacritty.sh`. Homebrew 7 also refuses
 third-party taps until they are trusted; `install-packages.sh` runs
 `brew trust --tap` for each tap a Brewfile names before bundling it, so to run
-`brew bundle` by hand, trust its taps first. On macOS also run `scripts/build-swift-tools.sh` once: it compiles
+`brew bundle` by hand, trust its taps first. On macOS, `./install.sh --gui` also runs
+`scripts/build-swift-tools.sh`, which compiles
 the aerospace cheat sheet, the sketchybar menu bar watcher and the Wi-Fi name
-helper from the Swift sources (the binaries are gitignored build output). The
+helper from the Swift sources when they have changed (the binaries are gitignored
+build output; needs the Xcode command line tools). The
 Wi-Fi helper needs Location Services once, because macOS hides the network
 name from command-line tools: `open ~/.config/sketchybar/wifi-ssid/wifi-ssid.app`
 and click Allow (repeat after a rebuild). Without it the widget shows
@@ -190,12 +192,13 @@ with zero secrets present. Machine-local files (untracked, sourced if present;
 
 ```sh
 cd ~/dotfiles
-git pull && ./install.sh   # sync this machine; new files get linked
+git pull && ./install.sh [--gui]   # sync this machine; new files get linked (--gui on desktops)
 git status                 # local edits show up here, since the live files are symlinks
 git add -p && git commit   # then push
 ```
 
-A file added to a package needs `./install.sh` once to get its symlink.
+A file added to a package needs `./install.sh` once to get its symlink (with
+`--gui` if it is a GUI package).
 
 ## Testing
 

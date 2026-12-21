@@ -4,7 +4,8 @@
 #
 #   ./install.sh            core packages (shell, git, nvim, tmux, starship, claude, clip-bridge)
 #   ./install.sh --gui      also the GUI packages for this OS
-#                           (Linux: sway, swaync, waybar; macOS: aerospace, sketchybar)
+#                           (Linux: sway, swaync, waybar; macOS: aerospace, sketchybar);
+#                           on macOS, then compile their Swift helpers if out of date
 #   ./install.sh -n         dry run: show what stow would do, change nothing
 #
 # --no-folding makes stow link individual files and never a whole directory.
@@ -35,3 +36,13 @@ if [ "$gui" -eq 1 ]; then
 fi
 
 stow --no-folding ${dry[@]+"${dry[@]}"} -d "$PWD" -t "$HOME" -R "${pkgs[@]}"
+
+# The macOS GUI packages include small Swift helpers, committed as source only.
+# Stow always links into ~/.config, so build there whatever XDG_CONFIG_HOME says.
+if [ "$gui" -eq 1 ] && [ "${#dry[@]}" -eq 0 ] && [ "$(uname)" = "Darwin" ]; then
+  if xcode-select -p >/dev/null 2>&1; then
+    XDG_CONFIG_HOME="$HOME/.config" scripts/build-swift-tools.sh
+  else
+    echo "warning: Swift helpers not built: run xcode-select --install, then $0 --gui" >&2
+  fi
+fi
